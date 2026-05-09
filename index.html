@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranavi Ollala — SAP Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080c12;
+    --surface: #0f1620;
+    --surface-alt: #141d2b;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.14);
+    --gold: #e6b84a;
+    --gold-dim: rgba(230,184,74,0.12);
+    --teal: #3fd4b8;
+    --teal-dim: rgba(63,212,184,0.1);
+    --text: #dce8f5;
+    --text-muted: #7a93ad;
+    --text-faint: #3d5166;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  nav, section, .contact-bar, footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,12,18,0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 860px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border: 1px solid rgba(230,184,74,0.3);
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+    background: var(--gold-dim);
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 1rem;
+    white-space: nowrap;
+  }
+
+  .hero-name .letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40px) scale(0.7);
+    animation: letterPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    color: var(--text);
+  }
+
+  .hero-name .space { display: inline-block; width: 0.35em; }
+
+  @keyframes letterPop {
+    0%   { opacity: 0; transform: translateY(40px) scale(0.7); }
+    60%  { opacity: 1; }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-bottom: 1.8rem;
+    font-style: italic;
+  }
+
+  .hero-desc {
+    max-width: 540px;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--font-body);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #1a1200;
+    border: none;
+  }
+
+  .btn-primary:hover { background: #f0c55e; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-hover);
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── SECTION SHARED ── */
+  section {
+    padding: 5.5rem 2.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 3rem;
+    line-height: 1.15;
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-group:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  .skill-group-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--teal);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .skill-group-label::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 9px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    transition: all 0.15s;
+  }
+
+  .tag:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+  /* ── EXPERIENCE ── */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .timeline-item:last-child { border-bottom: none; }
+
+  .timeline-meta {
+    padding-top: 4px;
+  }
+
+  .timeline-period {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .timeline-loc {
+    font-size: 12px;
+    color: var(--text-faint);
+    font-style: italic;
+  }
+
+  .timeline-company {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 500;
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .timeline-role {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .timeline-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .timeline-bullets {
+    margin-top: 0.75rem;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .timeline-bullets li {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  .timeline-bullets li::marker { color: var(--teal); }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--teal));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(230,184,74,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .project-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .project-tag {
+    background: var(--teal-dim);
+    border: 1px solid rgba(63,212,184,0.15);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--teal);
+    font-family: var(--font-mono);
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--gold);
+    font-size: 12px;
+    text-decoration: none;
+    font-family: var(--font-mono);
+    transition: gap 0.15s;
+  }
+
+  .project-link:hover { gap: 9px; }
+
+  .project-link svg {
+    width: 12px; height: 12px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ── EDUCATION / CERTS ── */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: border-color 0.2s;
+  }
+
+  .edu-card:hover { border-color: var(--border-hover); }
+
+  .edu-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .badge-edu { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(63,212,184,0.2); }
+  .badge-cert { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(230,184,74,0.2); }
+
+  .edu-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .edu-sub {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-period {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── GITHUB ── */
+  .github-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .github-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .github-info p {
+    color: var(--text-muted);
+    font-size: 14px;
+    max-width: 400px;
+  }
+
+  .github-repos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .repo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: border-color 0.15s;
+  }
+
+  .repo-item:hover { border-color: var(--gold); }
+
+  .repo-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .repo-name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .repo-lang {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+
+  /* ── CONTACT ── */
+  .contact-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2.5rem;
+    text-align: center;
+  }
+
+  .contact-bar p {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-family: var(--font-mono);
+    transition: color 0.15s;
+  }
+
+  .contact-link:hover { color: var(--gold); }
+
+  .contact-link svg {
+    width: 15px; height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.25rem; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    #hero { padding: 7rem 1.25rem 4rem; }
+    .github-section { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- INTERACTIVE BACKGROUND -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">P<span>.</span>Ollala</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#github">GitHub</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="max-width:100%; padding-left: 2.5rem; padding-right: 2.5rem;">
+  <div class="hero-content">
+    <div class="hero-tag">Available · Open to Opportunities</div>
+    <h1 class="hero-name" id="hero-name"></h1>
+    <p class="hero-title">SAP ABAP Developer &amp; Cloud Technologist</p>
+    <p class="hero-desc">
+      3+ years building enterprise SAP solutions across ABAP, Fiori, BTP, and RAP.
+      Pursuing an MS in Computer Science at UCF, with deep expertise in S/4HANA, CDS Views,
+      OData services, and SAP Business Technology Platform.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#experience" class="btn btn-outline">Work History</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label fade-up">Expertise</p>
+  <h2 class="section-title fade-up">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-group fade-up">
+      <div class="skill-group-label">SAP Core</div>
+      <div class="skill-tags">
+        <span class="tag">ABAP OO</span>
+        <span class="tag">CDS Views</span>
+        <span class="tag">BAPI</span>
+        <span class="tag">IDoc</span>
+        <span class="tag">ALE</span>
+        <span class="tag">BRF+</span>
+        <span class="tag">Web Dynpro</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-label">SAP BTP &amp; Cloud</div>
+      <div class="skill-tags">
+        <span class="tag">RAP</span>
+        <span class="tag">BTP ABAP Env</span>
+        <span class="tag">OData V2/V4</span>
+        <span class="tag">SAP Gateway</span>
+        <span class="tag">abapGit</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-label">Fiori &amp; UI</div>
+      <div class="skill-tags">
+        <span class="tag">SAPUI5</span>
+        <span class="tag">Fiori Elements</span>
+        <span class="tag">Metadata Ext.</span>
+        <span class="tag">Annotations</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-label">Integration</div>
+      <div class="skill-tags">
+        <span class="tag">REST</span>
+        <span class="tag">SOAP</span>
+        <span class="tag">ZATCA</span>
+        <span class="tag">S/4HANA</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-label">Cloud &amp; DevOps</div>
+      <div class="skill-tags">
+        <span class="tag">AWS EC2/S3/RDS</span>
+        <span class="tag">Azure DevOps</span>
+        <span class="tag">Git</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="skill-group-label">Tools</div>
+      <div class="skill-tags">
+        <span class="tag">Eclipse ADT</span>
+        <span class="tag">SAP BTP Cockpit</span>
+        <span class="tag">Postman</span>
+        <span class="tag">GitHub</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label fade-up">Career</p>
+  <h2 class="section-title fade-up">Work Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-meta">
+        <div class="timeline-company">Invenio Business Solutions</div>
+        <div class="timeline-period">2021 – Present</div>
+        <div class="timeline-loc">SAP Consulting</div>
+      </div>
+      <div>
+        <div class="timeline-role">SAP ABAP Developer</div>
+        <ul class="timeline-bullets">
+          <li>Designed and delivered end-to-end ABAP solutions including RICEFW objects—reports, interfaces, conversions, enhancements, forms, and workflows—on S/4HANA.</li>
+          <li>Built OData V2/V4 services with SAP Gateway; exposed CDS Views with annotations for Fiori Elements apps consumed by business users.</li>
+          <li>Implemented ZATCA e-invoicing integration for Saudi Arabia compliance, handling XML generation and digital signature workflows.</li>
+          <li>Developed BRF+ decision tables for complex business rule processing; created BAPI and IDoc-based interfaces for cross-system integration via ALE.</li>
+          <li>Collaborated with functional consultants across procurement, finance, and logistics modules to translate business requirements into technical designs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-meta">
+        <div class="timeline-company">UCF — CS Dept.</div>
+        <div class="timeline-period">2024 – 2026</div>
+        <div class="timeline-loc">Orlando, FL</div>
+      </div>
+      <div>
+        <div class="timeline-role">Graduate Teaching Assistant</div>
+        <ul class="timeline-bullets">
+          <li>Supported undergraduate and graduate CS courses; led office hours, graded assignments, and clarified complex programming and systems concepts.</li>
+          <li>Mentored students on projects spanning algorithms, data structures, and software engineering practices.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label fade-up">Portfolio</p>
+  <h2 class="section-title fade-up">SAP Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card fade-up">
+      <div class="project-icon">✈</div>
+      <div class="project-title">Travel &amp; Booking Management App</div>
+      <p class="project-desc">
+        Full-stack SAP RAP application on BTP ABAP Environment featuring a parent-child entity model
+        (Travel → Booking), draft handling, custom actions, Fiori Elements UI, and OData V4 service exposure.
+        Pushed to GitHub via abapGit.
+      </p>
+      <div class="project-stack">
+        <span class="project-tag">RAP</span>
+        <span class="project-tag">BTP ABAP</span>
+        <span class="project-tag">CDS Views</span>
+        <span class="project-tag">OData V4</span>
+        <span class="project-tag">Fiori Elements</span>
+        <span class="project-tag">abapGit</span>
+      </div>
+      <a href="https://github.com/Pranavi-ollala/sap-btp-rap-travel-project" target="_blank" class="project-link">
+        View on GitHub
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-icon">🎓</div>
+      <div class="project-title">Student Data Management — Fiori Elements</div>
+      <p class="project-desc">
+        RAP-based student registration app with transactional behavior definitions, custom action
+        <code style="font-family:var(--font-mono);font-size:11px;color:var(--teal)">setAdmitted</code>,
+        draft-enabled CDS views, and a fully functional Fiori Elements list-report/object-page UI on BTP.
+      </p>
+      <div class="project-stack">
+        <span class="project-tag">RAP</span>
+        <span class="project-tag">Behavior Definitions</span>
+        <span class="project-tag">Service Binding</span>
+        <span class="project-tag">OData V2</span>
+        <span class="project-tag">Fiori</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-icon">🧾</div>
+      <div class="project-title">ZATCA E-Invoicing Integration</div>
+      <p class="project-desc">
+        Implemented Saudi Arabia's Zakat, Tax and Customs Authority (ZATCA) e-invoicing compliance
+        on S/4HANA — covering XML generation, cryptographic hash signing, QR code embedding, and
+        real-time clearance API calls.
+      </p>
+      <div class="project-stack">
+        <span class="project-tag">ABAP OO</span>
+        <span class="project-tag">REST API</span>
+        <span class="project-tag">XML</span>
+        <span class="project-tag">S/4HANA</span>
+        <span class="project-tag">ZATCA</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-icon">⚡</div>
+      <div class="project-title">OData Performance Optimization</div>
+      <p class="project-desc">
+        Refactored high-traffic OData services using <code style="font-family:var(--font-mono);font-size:11px;color:var(--teal)">$select</code>,
+        <code style="font-family:var(--font-mono);font-size:11px;color:var(--teal)">$filter</code> server-side pushdown,
+        pagination, and FOR ALL ENTRIES optimization — reducing payload size and response latency significantly.
+      </p>
+      <div class="project-stack">
+        <span class="project-tag">OData</span>
+        <span class="project-tag">SAP Gateway</span>
+        <span class="project-tag">CDS Buffering</span>
+        <span class="project-tag">Performance</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EDUCATION & CERTS -->
+<section id="education">
+  <p class="section-label fade-up">Background</p>
+  <h2 class="section-title fade-up">Education &amp; Certifications</h2>
+  <div class="edu-grid">
+
+    <div class="edu-card fade-up">
+      <span class="edu-badge badge-edu">Education</span>
+      <div class="edu-title">MS Computer Science</div>
+      <div class="edu-sub">University of Central Florida (UCF)</div>
+      <div class="edu-period">Expected May 2026 · Orlando, FL</div>
+    </div>
+
+    <div class="edu-card fade-up">
+      <span class="edu-badge badge-cert">Certification</span>
+      <div class="edu-title">SAP Certified Development Specialist — ABAP for SAP HANA</div>
+      <div class="edu-sub">SAP · C_ABAPD Exam</div>
+      <div class="edu-period">In Progress · 2025–2026</div>
+    </div>
+
+    <div class="edu-card fade-up">
+      <span class="edu-badge badge-cert">Target Certification</span>
+      <div class="edu-title">SAP Fiori Developer Associate</div>
+      <div class="edu-sub">SAP Learning Journey</div>
+      <div class="edu-period">Roadmap · 2026</div>
+    </div>
+
+    <div class="edu-card fade-up">
+      <span class="edu-badge badge-cert">Target Certification</span>
+      <div class="edu-title">AWS Certified Developer Associate</div>
+      <div class="edu-sub">Amazon Web Services</div>
+      <div class="edu-period">Roadmap · 2026</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- GITHUB -->
+<section id="github">
+  <p class="section-label fade-up">Open Source</p>
+  <h2 class="section-title fade-up">GitHub</h2>
+  <div class="github-section fade-up">
+    <div class="github-info">
+      <h3>Pranavi-ollala</h3>
+      <p>SAP BTP ABAP and RAP projects shared via abapGit — real enterprise code, cloud-native and production-grade.</p>
+      <br>
+      <a href="https://github.com/Pranavi-ollala" target="_blank" class="btn btn-outline" style="font-size:13px;">
+        View Profile →
+      </a>
+    </div>
+    <div class="github-repos">
+      <a href="https://github.com/Pranavi-ollala/sap-btp-rap-travel-project" target="_blank" class="repo-item">
+        <div class="repo-dot"></div>
+        <span class="repo-name">sap-btp-rap-travel-project</span>
+        <span class="repo-lang">ABAP</span>
+      </a>
+      <div class="repo-item" style="opacity:0.5; cursor:default;">
+        <div class="repo-dot" style="background:var(--teal);"></div>
+        <span class="repo-name">sap-student-rap-fiori</span>
+        <span class="repo-lang">ABAP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-bar">
+  <p>"Let's build something meaningful."</p>
+  <div class="contact-links">
+    <a href="https://github.com/Pranavi-ollala" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      GitHub
+    </a>
+    <a href="https://linkedin.com/in/pranavi-ollala" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:pranavi.ollala@email.com" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Email
+    </a>
+  </div>
+</div>
+
+<footer>© 2025 Pranavi Ollala · Built with ♥ · SAP BTP · ABAP · Cloud</footer>
+
+<script>
+  // ── LETTER POP ANIMATION ──
+  const nameEl = document.getElementById('hero-name');
+  const nameStr = 'Pranavi Ollala';
+  let delay = 0.15;
+  nameStr.split('').forEach(ch => {
+    if (ch === ' ') {
+      nameEl.appendChild(Object.assign(document.createElement('span'), { className: 'space' }));
+    } else {
+      const span = document.createElement('span');
+      span.className = 'letter';
+      span.textContent = ch;
+      span.style.animationDelay = delay + 's';
+      nameEl.appendChild(span);
+      delay += 0.065;
+    }
+  });
+</script>
+
+<script>
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles, mouse = { x: -9999, y: -9999 };
+  const COLORS = ['#e6b84a','#3fd4b8','#7a93ad','#ffffff'];
+  const COUNT = 90;
+  const MAX_DIST = 130;
+  const REPEL_DIST = 100;
+  const REPEL_STRENGTH = 0.35;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function makeParticle() {
+    const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    return {
+      x: rand(0, W), y: rand(0, H),
+      vx: rand(-0.25, 0.25), vy: rand(-0.25, 0.25),
+      r: rand(1.2, 2.6),
+      color,
+      alpha: rand(0.35, 0.85),
+    };
+  }
+
+  function init() {
+    resize();
+    particles = Array.from({ length: COUNT }, makeParticle);
+  }
+
+  function drawLine(p1, p2, dist) {
+    const alpha = (1 - dist / MAX_DIST) * 0.18;
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.strokeStyle = `rgba(230,184,74,${alpha})`;
+    ctx.lineWidth = 0.6;
+    ctx.stroke();
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      // Repel from mouse
+      const dx = p.x - mouse.x, dy = p.y - mouse.y;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d < REPEL_DIST && d > 0) {
+        const force = (REPEL_DIST - d) / REPEL_DIST * REPEL_STRENGTH;
+        p.vx += (dx / d) * force;
+        p.vy += (dy / d) * force;
+      }
+
+      // Dampen speed
+      p.vx *= 0.98; p.vy *= 0.98;
+      // Clamp
+      const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+      if (speed > 1.5) { p.vx *= 1.5 / speed; p.vy *= 1.5 / speed; }
+
+      p.x += p.vx; p.y += p.vy;
+
+      // Wrap around edges
+      if (p.x < -10) p.x = W + 10;
+      if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10;
+      if (p.y > H + 10) p.y = -10;
+
+      // Draw particle
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      // Draw connection lines to nearby particles
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const ex = p.x - q.x, ey = p.y - q.y;
+        const ed = Math.sqrt(ex * ex + ey * ey);
+        if (ed < MAX_DIST) drawLine(p, q, ed);
+      }
+
+      // Line to mouse cursor
+      if (d < MAX_DIST * 1.5) {
+        const alpha = (1 - d / (MAX_DIST * 1.5)) * 0.35;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = `rgba(63,212,184,${alpha})`;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', () => { resize(); });
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+
+  // Touch support
+  window.addEventListener('touchmove', e => {
+    const t = e.touches[0];
+    mouse.x = t.clientX; mouse.y = t.clientY;
+  }, { passive: true });
+  window.addEventListener('touchend', () => { mouse.x = -9999; mouse.y = -9999; });
+
+  init();
+  tick();
+
+  // ── SCROLL FADE-IN ──
+  const faders = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 60 * i);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  faders.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
